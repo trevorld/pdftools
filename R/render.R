@@ -14,6 +14,26 @@
 #' or `FALSE` (neither).
 #' @param opw owner password
 #' @param upw user password
+#' @return `pdf_render_page()` returns, if `numeric = FALSE` (the default), a raw
+#' array of dimension channels x width x height with values from 0 to 255 and class
+#' `c("bitmap", "rgba")`. If `numeric = TRUE` it returns a plain double array of
+#' dimension height x width x channels with values from 0 to 1.
+#'
+#' `pdf_convert()` returns a character vector of the output filenames.
+#'
+#' `poppler_config()` returns a list describing the capabilities of the
+#' libpoppler that pdftools was built against.
+#' @section The `bitmap` class:
+#' The raw array returned by `pdf_render_page(numeric = FALSE)` has the same layout
+#' and class as `magick::image_data()`, so it can be passed directly to
+#' `magick::image_read()`. Note that \pkg{magick} registers `print()`, `as.double()`
+#' and `as.integer()` methods for class `bitmap` once its namespace is loaded (even
+#' via `requireNamespace()`), and `as.numeric()` dispatches to `as.double()`. With
+#' \pkg{magick} loaded, `as.numeric(bitmap)` therefore returns a transposed array
+#' scaled to 0-1 rather than a flat vector of 0-255 values. Code that wants the raw
+#' bytes regardless of which packages are loaded should call `unclass()` first,
+#' e.g. `as.integer(unclass(bitmap))`, or use `numeric = TRUE` to get a 0-1
+#' height x width x channels array.
 #' @family pdftools
 #' @aliases render
 #' @examples # Rendering should be supported on all platforms now

@@ -58,10 +58,35 @@ a format string which is expanded using \code{pages} and \code{format} respectiv
 
 \item{verbose}{print some progress info to stdout}
 }
+\value{
+\code{pdf_render_page()} returns, if \code{numeric = FALSE} (the default), a raw
+array of dimension channels x width x height with values from 0 to 255 and class
+\code{c("bitmap", "rgba")}. If \code{numeric = TRUE} it returns a plain double array of
+dimension height x width x channels with values from 0 to 1.
+
+\code{pdf_convert()} returns a character vector of the output filenames.
+
+\code{poppler_config()} returns a list describing the capabilities of the
+libpoppler that pdftools was built against.
+}
 \description{
 High quality conversion of pdf page(s) to png, jpeg or tiff format, or render into a
 raw bitmap array for further processing in R.
 }
+\section{The \code{bitmap} class}{
+
+The raw array returned by \code{pdf_render_page(numeric = FALSE)} has the same layout
+and class as \code{magick::image_data()}, so it can be passed directly to
+\code{magick::image_read()}. Note that \pkg{magick} registers \code{print()}, \code{as.double()}
+and \code{as.integer()} methods for class \code{bitmap} once its namespace is loaded (even
+via \code{requireNamespace()}), and \code{as.numeric()} dispatches to \code{as.double()}. With
+\pkg{magick} loaded, \code{as.numeric(bitmap)} therefore returns a transposed array
+scaled to 0-1 rather than a flat vector of 0-255 values. Code that wants the raw
+bytes regardless of which packages are loaded should call \code{unclass()} first,
+e.g. \code{as.integer(unclass(bitmap))}, or use \code{numeric = TRUE} to get a 0-1
+height x width x channels array.
+}
+
 \examples{
 # Rendering should be supported on all platforms now
 # convert few pages to png
