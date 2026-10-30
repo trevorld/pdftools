@@ -41,20 +41,19 @@
 #' file.copy(file.path(Sys.getenv("R_DOC_DIR"), "NEWS.pdf"), "news.pdf")
 #' pdf_convert("news.pdf", pages = 1:3)
 #'
-#' # render into raw bitmap
-#' bitmap <- pdf_render_page("news.pdf")
+#' # render into raw bitmap (the default)
+#' bitmap_raw <- pdf_render_page("news.pdf")
+#'
+#' # render into numeric (0-1) array
+#' bitmap_numeric <- pdf_render_page("news.pdf", numeric = TRUE)
 #'
 #' # save to bitmap formats
-#' png::writePNG(bitmap, "page.png")
-#' webp::write_webp(bitmap, "page.webp")
+#' png::writePNG(bitmap_raw, "page.png")
+#' webp::write_webp(bitmap_raw, "page.webp")
 #'
 #' # Higher quality
-#' bitmap <- pdf_render_page("news.pdf", page = 1, dpi = 300)
-#' png::writePNG(bitmap, "page.png")
-#'
-#' # slightly more efficient
-#' bitmap_raw <- pdf_render_page("news.pdf", numeric = FALSE)
-#' webp::write_webp(bitmap_raw, "page.webp")
+#' bitmap_raw <- pdf_render_page("news.pdf", page = 1, dpi = 300)
+#' png::writePNG(bitmap_raw, "page.png")
 #'
 #' # Cleanup
 #' unlink(c('news.pdf', 'news_1.png', 'news_2.png', 'news_3.png',
